@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\OutboundMessageService;
 use App\Models\SureScriptAdapter;
 use Exception;
 
@@ -11,6 +12,7 @@ class Directory extends BaseController
     public function __construct()
     {
         $this->adpater = new SureScriptAdapter();
+        $this->outboundMessageService = new OutboundMessageService();
     }
 
     public function index()
@@ -30,7 +32,14 @@ class Directory extends BaseController
 
         $xml = view('messages/getdirectory_message', $data);
         $url = SureScriptDirectoryURL . '?id=' . $data['MessageID'];
-        $result = $this->adpater->postMessage($url, $xml);
+//        $result = $this->adpater->postMessage($url, $xml);
+
+        $options = [
+            'certificate' => env('SURESCRIPT_CERT_PATH'),
+            'certificate_type' => "PEM",
+        ];
+
+        $result =  $this->outboundMessageService->send($xml, $url, $options);
         return view('result_message', $result);
     }
 

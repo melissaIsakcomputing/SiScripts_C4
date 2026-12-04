@@ -3,12 +3,17 @@
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
-$routes->get('/', 'Home::index');
+
+$routes->get('/', 'Welcome::index');
 
 $routes->post('script-exchange/inbounds', 'V2\\InboundMessageController::saveScriptExchangeMessage');
 
 $routes->post('script-exchange/outbounds', 'ScriptExchangeController::sendMessage');
 
+$routes->post('sureScripts/outbounds/(:segment)', 'V2\\SureScriptsOutController::sendMessage/$1');
+
 $routes->post('messages', 'V2\\InboundMessageController::saveSurescriptMessage');
 
-$routes->post('sureScripts/outbounds/(:segment)', 'V2\\SureScriptsOutController::sendMessage/$1');
+$routes->post('messages/getHealthStatus', 'Welcome::index');
+
+$routes->post('messages/getDirectory', 'Directory::GetDirectory');
