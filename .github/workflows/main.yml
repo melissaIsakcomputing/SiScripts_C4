@@ -39,7 +39,8 @@ jobs:
             --chmod=D755,F644 \
             ./ /var/www/html/siscripts/
 
-      - name: Verify deployment
+      - name: Record deployment
         run: |
+          printf '%s\n' "$GITHUB_SHA" > /var/www/html/siscripts/.deployed-commit
           echo "Deployed commit: $GITHUB_SHA"
           echo "Deployment successful"
