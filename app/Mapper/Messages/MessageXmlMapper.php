@@ -13,7 +13,7 @@ class MessageXmlMapper extends Mapper
     /**
      * Converts the incoming XML into application data.
      */
-    public function fromXml(string $rawXml): array
+    public function fromXml(string $rawXml, $platform): array
     {
         $rawXml = trim($rawXml);
 
@@ -103,6 +103,7 @@ class MessageXmlMapper extends Mapper
 
             // Store the complete normalized XML.
             'rawXml' => $document->saveXML(),
+            'platform' => $platform,
 
             'receivedAt' => date(DATE_ATOM),
         ];
@@ -117,6 +118,7 @@ class MessageXmlMapper extends Mapper
     {
         $mapped = [
             'MessageID' => $data['messageId'],
+            'SenderPlatform' => $data['platform'],
             'MessageToID' => $data['messageToId'],
             'MessageToQ' => $data['messageToQualifier'],
             'MessageFromID' => $data['messageFromId'],
