@@ -22,7 +22,7 @@ class Welcome extends BaseController
      */
     public function index()
     {
-        $return["status"] = "UP";
+        $return["status"] = "UP1";
         echo json_encode($return);
     }
 }
