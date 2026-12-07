@@ -26,9 +26,9 @@ class InboundMessageController extends BaseController
 
     public function saveMessage($platform): ResponseInterface
     {
-        $rawXml = (string)file_get_contents('php://input');
+//        $rawXml = (string)file_get_contents('php://input');
 
-//        $rawXml = (string)$this->request->getBody();
+        $rawXml = (string)$this->request->getBody();
         try {
             $result = $this->messageService->process($rawXml, $platform);
             $xmlResponse = $result['xmlResponse'];

@@ -39,13 +39,12 @@ class MessageXmlMapper extends Mapper
                 'transactionDomain' => "20170715",
                 'transaction' => "20170715",
                 'structures' => "20170715",
-                'ecl' => "20170715",
+                'ecl' => "20170715"
             ],
 
             // Store the complete normalized XML.
             'rawXml' =>$rawXml,
             'platform' => $platform,
-
             'receivedAt' => date(DATE_ATOM),
         ];
 
