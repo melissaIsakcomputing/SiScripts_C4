@@ -17,9 +17,9 @@ class MessageXmlMapper extends Mapper
     {
         $rawXml = trim($rawXml);
 
-        if ($rawXml === '') {
-            throw new InvalidArgumentException('The XML body is empty.');
-        }
+//        if ($rawXml === '') {
+//            throw new InvalidArgumentException('The XML body is empty.');
+//        }
 
         $document = new DOMDocument();
 
@@ -36,21 +36,21 @@ class MessageXmlMapper extends Mapper
         libxml_clear_errors();
         libxml_use_internal_errors($previousSetting);
 
-        if (!$loaded) {
-            throw new InvalidArgumentException(
-                $this->formatXmlErrors($errors)
-            );
-        }
+//        if (!$loaded) {
+//            throw new InvalidArgumentException(
+//                $this->formatXmlErrors($errors)
+//            );
+//        }
 
         $xpath = new DOMXPath($document);
 
         $root = $document->documentElement;
 
-        if (!$root instanceof DOMElement || $root->localName !== 'Message') {
-            throw new InvalidArgumentException(
-                'The XML root element must be Message.'
-            );
-        }
+//        if (!$root instanceof DOMElement || $root->localName !== 'Message') {
+//            throw new InvalidArgumentException(
+//                'The XML root element must be Message.'
+//            );
+//        }
 
         $toNode = $this->requiredNode(
             $xpath,
