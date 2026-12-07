@@ -26,24 +26,28 @@ class InboundMessageController extends BaseController
 
     public function saveMessage($platform): ResponseInterface
     {
-//        $rawXml = (string)file_get_contents('php://input');
-
         $rawXml = (string)$this->request->getBody();
-//        try {
+        if ($rawXml == "") {
+            return $this->response
+                ->setStatusCode(200)
+                ->setContentType('text/plain')
+                ->setBody('Waiting for that message!');
+        }
+        try {
             $result = $this->messageService->process($rawXml, $platform);
             $xmlResponse = $result['xmlResponse'];
             return $this->xmlResponse($xmlResponse);
-//        } catch (InvalidArgumentException $exception) {
-//            return $this->xmlResponse([
-//                'Code' => 'Invalid XML',
-//                'dev' => $exception->getMessage(),
-//            ], 400);
-//        } catch (Throwable $exception) {
-//            return $this->xmlResponse([
-//                'Code' => 'Communication Error',
-//                'dev' => 'The message could not be processed.',
-//            ], 500);
-//        }
+        } catch (InvalidArgumentException $exception) {
+            return $this->xmlResponse([
+                'Code' => 'Invalid XML',
+                'dev' => $exception->getMessage(),
+            ], 400);
+        } catch (Throwable $exception) {
+            return $this->xmlResponse([
+                'Code' => 'Communication Error',
+                'dev' => 'The message could not be processed.',
+            ], 500);
+        }
     }
 
     private function xmlResponse(array $data, int $statusCode = 200): ResponseInterface
