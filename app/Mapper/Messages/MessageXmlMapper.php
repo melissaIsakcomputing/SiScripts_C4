@@ -7,6 +7,7 @@ use DOMDocument;
 use DOMElement;
 use DOMXPath;
 use InvalidArgumentException;
+use SimpleXMLElement;
 
 class MessageXmlMapper extends Mapper
 {
@@ -15,6 +16,46 @@ class MessageXmlMapper extends Mapper
      */
     public function fromXml(string $rawXml, $platform): array
     {
+        $doc = new DOMDocument();
+        $doc->loadXML($rawXml);
+        $xml=  $doc->saveXML();
+
+        /* Get Message as XML Object */
+        $message = new SimpleXMLElement($xml) ;
+
+        return [
+
+            'messageId' => ((array)$message->Header[0]->MessageID)[0],
+
+            'messageToId' => ((array)$message->Header[0]->To)[0],
+            'messageToQualifier' => ((array)$message->Header[0]->To['Qualifier'])[0],
+
+            'messageFromId' => ((array)$message->Header[0]->From)[0],
+            'messageFromQualifier' =>((array)$message->Header[0]->From['Qualifier'])[0],
+
+            'versions' => [
+                'datatypes' => "20170715",
+                'transport' => "20170715",
+                'transactionDomain' => "20170715",
+                'transaction' => "20170715",
+                'structures' => "20170715",
+                'ecl' => "20170715",
+            ],
+
+            // Store the complete normalized XML.
+            'rawXml' =>$rawXml,
+            'platform' => $platform,
+
+            'receivedAt' => date(DATE_ATOM),
+        ];
+
+
+        $data['MessageID']          = $message->Header[0]->MessageID;
+        $data['MessageToID']        = $message->Header[0]->To;
+        $data['MessageToQ']         = $message->Header[0]->To['Qualifier'];
+        $data['MessageFromID']      = $message->Header[0]->From;
+        $data['MessageFromQ']       = $message->Header[0]->From['Qualifier'];
+
         $rawXml = trim($rawXml);
 
 //        if ($rawXml === '') {
