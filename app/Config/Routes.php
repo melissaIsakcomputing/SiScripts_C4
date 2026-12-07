@@ -13,6 +13,7 @@ $routes->post('script-exchange/outbounds', 'ScriptExchangeController::sendMessag
 $routes->post('sureScripts/outbounds/(:segment)', 'V2\\SureScriptsOutController::sendMessage/$1');
 
 $routes->post('messages', 'V2\\InboundMessageController::saveSurescriptMessage');
+$routes->get('messages', 'V2\\InboundMessageController::saveSurescriptMessage');
 
 $routes->post('messages/getHealthStatus', 'Welcome::index');
 
