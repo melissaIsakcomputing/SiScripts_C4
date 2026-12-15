@@ -28,10 +28,8 @@ class InboundMessageController extends BaseController
     {
         $rawXml = (string)$this->request->getBody();
         if ($rawXml == "") {
-            return $this->response
-                ->setStatusCode(200)
-                ->setContentType('text/plain')
-                ->setBody('Waiting for that message!');
+            echo "<pre>Waiting for that message!</pre>";
+            return;
         }
         try {
             $result = $this->messageService->process($rawXml, $platform);
