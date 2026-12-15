@@ -5,6 +5,7 @@ use CodeIgniter\Router\RouteCollection;
 /** @var RouteCollection $routes */
 
 $routes->get('/', 'Welcome::index');
+$routes->get('status', 'Welcome::index');
 
 $routes->post('script-exchange/inbounds', 'V2\\InboundMessageController::saveScriptExchangeMessage');
 
