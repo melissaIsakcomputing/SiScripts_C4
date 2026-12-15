@@ -24,27 +24,27 @@ class InboundMessageController extends BaseController
         $this->messageService = new IncomingMessageService(new MessageXmlMapper(), $this->repository);
     }
 
-    public function saveMessage($platform): ResponseInterface
+    public function saveMessage($platform)
     {
         $rawXml = (string)$this->request->getBody();
-        if ($rawXml == "") {
+        if ($rawXml != '') {
+            try {
+                $result = $this->messageService->process($rawXml, $platform);
+                $xmlResponse = $result['xmlResponse'];
+                return $this->xmlResponse($xmlResponse);
+            } catch (InvalidArgumentException $exception) {
+                return $this->xmlResponse([
+                    'Code' => 'Invalid XML',
+                    'dev' => $exception->getMessage(),
+                ], 400);
+            } catch (Throwable $exception) {
+                return $this->xmlResponse([
+                    'Code' => 'Communication Error',
+                    'dev' => 'The message could not be processed.',
+                ], 500);
+            }
+        } else {
             echo "<pre>Waiting for that message!</pre>";
-            return;
-        }
-        try {
-            $result = $this->messageService->process($rawXml, $platform);
-            $xmlResponse = $result['xmlResponse'];
-            return $this->xmlResponse($xmlResponse);
-        } catch (InvalidArgumentException $exception) {
-            return $this->xmlResponse([
-                'Code' => 'Invalid XML',
-                'dev' => $exception->getMessage(),
-            ], 400);
-        } catch (Throwable $exception) {
-            return $this->xmlResponse([
-                'Code' => 'Communication Error',
-                'dev' => 'The message could not be processed.',
-            ], 500);
         }
     }
 
