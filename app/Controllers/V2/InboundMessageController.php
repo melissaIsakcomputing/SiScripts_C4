@@ -44,7 +44,7 @@ class InboundMessageController extends BaseController
                 ], 500);
             }
         } else {
-            echo "<pre>Waiting for that message!</pre>";
+            echo "Waiting for that message!";
         }
     }
 
